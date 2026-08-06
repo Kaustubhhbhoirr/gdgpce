@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Ask a question
+    url: https://github.com/The-4Script/gdgpce/discussions
+    about: Not sure if it is a bug? Ask here first — no question is too basic.
+
+  - name: Report a Code of Conduct violation
+    url: mailto:gdg-conduct@mes.ac.in
+    about: Handled confidentially. Please do NOT open a public issue for this.

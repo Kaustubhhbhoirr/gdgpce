@@ -1,0 +1,64 @@
+# CODEOWNERS — the mechanism that makes ten concurrent developers safe.
+#
+# GitHub auto-requests the right reviewer, so nobody has to remember the review
+# policy in FOUNDING-ARCHITECTURE.md §12.4. Later rules win over earlier ones.
+#
+# ⚠️  These teams must exist in the GitHub organisation before this file has any
+#     effect. Create them as part of Milestone 1.
+#     TODO(@gdgpce/platform): create teams and add members.
+
+# Default owner for anything not matched below.
+*                               @gdgpce/maintainers
+
+# ---------------------------------------------------------------------------
+# Design system — affects EVERY page. One approval from the DS owner required.
+# ---------------------------------------------------------------------------
+/src/components/ui/             @gdgpce/design-system
+/src/components/layout/         @gdgpce/design-system
+/src/components/patterns/       @gdgpce/design-system
+/src/components/motion/         @gdgpce/design-system
+
+# ---------------------------------------------------------------------------
+# Tokens — FROZEN after Milestone 2. Changes need an ADR and TWO approvals.
+# Nothing blocks ten developers more effectively than a base colour that keeps
+# moving. See FOUNDING-ARCHITECTURE.md §18.2.
+# ---------------------------------------------------------------------------
+/src/styles/                    @gdgpce/design-system @gdgpce/architecture
+
+# ---------------------------------------------------------------------------
+# Feature pods — each pod owns its folder and touches nothing else.
+# This is what lets two pods ship in the same hour with zero overlap.
+# ---------------------------------------------------------------------------
+/src/features/events/           @gdgpce/events-pod
+/src/features/home/             @gdgpce/core-pages
+/src/features/team/             @gdgpce/community-pod
+/src/features/faq/              @gdgpce/core-pages
+/src/features/domains/          @gdgpce/core-pages
+/src/features/sponsors/         @gdgpce/core-pages
+
+# ---------------------------------------------------------------------------
+# Content — reviewable by any maintainer. Deliberately the LOWEST-friction path
+# so non-programmers can contribute without a bottleneck.
+# ---------------------------------------------------------------------------
+/src/content/                   @gdgpce/content-team
+
+# Schemas are the exception: a schema change is a BREAKING change.
+/src/content/schemas.ts         @gdgpce/architecture
+
+# ---------------------------------------------------------------------------
+# Platform, config, and CI — two approvals.
+# ---------------------------------------------------------------------------
+/.github/                       @gdgpce/platform
+/next.config.ts                 @gdgpce/platform @gdgpce/architecture
+/eslint.config.mjs              @gdgpce/platform
+/tsconfig.json                  @gdgpce/platform @gdgpce/architecture
+/package.json                   @gdgpce/platform
+/src/config/                    @gdgpce/platform
+/src/lib/                       @gdgpce/platform
+
+# ---------------------------------------------------------------------------
+# Architecture documents — changing these changes how everyone works.
+# ---------------------------------------------------------------------------
+/docs/architecture/             @gdgpce/architecture
+/CONTRIBUTING.md                @gdgpce/maintainers
+/CODE_OF_CONDUCT.md             @gdgpce/maintainers

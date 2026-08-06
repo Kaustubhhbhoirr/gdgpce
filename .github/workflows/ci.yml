@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+# A new push to the same PR cancels the previous run. Saves CI minutes and
+# gives contributors faster feedback on their latest commit.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Typecheck · Lint · Format · Test · Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Each step runs even if a previous one failed, so a contributor sees
+      # EVERY problem in one run instead of fixing them one push at a time.
+      # This matters more than it looks: a volunteer who has to push four times
+      # to get green often does not push a fifth.
+      - name: Typecheck
+        id: typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        if: always()
+        run: npm run lint
+
+      - name: Check formatting
+        if: always()
+        run: npm run format:check
+
+      - name: Unit tests
+        if: always()
+        run: npm run test
+
+      - name: Build
+        if: always()
+        run: npm run build
+
+  # Enforces the asset budget from FOUNDING-ARCHITECTURE.md §13.2. A single
+  # 4MB DSLR JPEG committed to public/ is the most common way a fast site
+  # silently becomes a slow one.
+  asset-budget:
+    name: Asset size budget
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fail on any file in public/ over 500KB
+        run: |
+          oversized=$(find public -type f -size +500k 2>/dev/null || true)
+          if [ -n "$oversized" ]; then
+            echo "::error::Assets over 500KB found in public/. Compress them before committing."
+            echo "$oversized"
+            exit 1
+          fi
+          echo "All assets within budget."

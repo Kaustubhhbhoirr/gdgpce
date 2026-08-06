@@ -1,0 +1,72 @@
+name: Stale content check
+
+on:
+  schedule:
+    # 09:00 IST on the 1st of every month.
+    - cron: '30 3 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    name: Warn if events have gone stale
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # A homepage advertising a four-month-old event is worse than no
+      # homepage — it broadcasts that the club is dormant. This is the
+      # automated backstop for the failure mode that kills club websites
+      # (FOUNDING-ARCHITECTURE.md §5.4 critical review).
+      - name: Check when events were last touched
+        id: check
+        run: |
+          last_change=$(git log -1 --format=%ct -- src/content/events || echo 0)
+          now=$(date +%s)
+          days=$(( (now - last_change) / 86400 ))
+          echo "days=$days" >> "$GITHUB_OUTPUT"
+          echo "Events content last changed $days days ago."
+
+      - name: Open an issue if stale
+        if: steps.check.outputs.days > 60
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const days = ${{ steps.check.outputs.days }};
+            const title = 'Content check: no events added in ' + days + ' days';
+
+            const existing = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              labels: 'content-health',
+            });
+            if (existing.data.length > 0) {
+              core.info('An open content-health issue already exists.');
+              return;
+            }
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title,
+              labels: ['content-health'],
+              body: [
+                'No changes to `src/content/events` in **' + days + ' days**.',
+                '',
+                'A site showing a months-old "next event" tells visitors the club is dormant,',
+                'at the exact position of maximum attention on the homepage.',
+                '',
+                '**Check:**',
+                '- [ ] Is there an upcoming event to add?',
+                '- [ ] Do past events have their recordings and slides attached?',
+                '- [ ] Is the homepage empty state showing the right variant?',
+                '',
+                'Close this once content is current. See FOUNDING-ARCHITECTURE.md §5.4.',
+              ].join('\n'),
+            });

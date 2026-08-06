@@ -1,0 +1,49 @@
+name: Content
+description: Add or correct an event, team member, FAQ, or any other copy
+labels: ['content', 'needs-triage']
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **You do not need to write any code for this.** Content lives in plain data files, and a
+        maintainer can walk you through the change. See CONTRIBUTING.md, "Adding content without
+        writing code".
+
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of content?
+      options:
+        - New event
+        - Update an existing event (recording, slides, photos)
+        - Team member — add, update, or move to alumni
+        - FAQ
+        - Domain description
+        - Sponsor
+        - Copy correction or typo
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: details
+    attributes:
+      label: The content
+      description: For an event, include title, date and time, venue, whether it is online or in person, a one-line summary, and the registration link.
+    validations:
+      required: true
+
+  - type: input
+    id: deadline
+    attributes:
+      label: Does this need to be live by a certain date?
+      placeholder: Before the event is announced on Instagram
+
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Photos
+      options:
+        - label: If this includes photographs of people, I have confirmed they consented to publication
+          required: false

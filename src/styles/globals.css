@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* ==========================================================================
+   BASE LAYER
+   Global element defaults only. Everything else belongs in a component.
+   ========================================================================== */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset for the sticky header when jumping to an anchor. */
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--surface);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* ------------------------------------------------------------------ *
+     FOCUS — ARCHITECTURE.md §6.11
+     `outline: none` without a visible replacement is grounds for PR
+     rejection. This is the baseline every interactive element inherits.
+     ------------------------------------------------------------------ */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Only remove the default ring where we provide our own via ring-* utilities. */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  /* Consistent, accessible text selection in both themes. */
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--fg);
+  }
+
+  /* Native form controls should follow the theme. */
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Images never overflow their container. */
+  img,
+  svg,
+  video,
+  canvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION — ARCHITECTURE.md §6.8, rule 1
+
+   Vestibular disorders are real. This is an accessibility requirement, not a
+   preference. Motion components ALSO guard with `useReducedMotion()`; this
+   global override is the safety net for anything that slips through.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ==========================================================================
+   UTILITIES
+   ========================================================================== */
+
+@layer utilities {
+  /* Visible only to assistive technology. Used for icon-only button labels. */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* The signature GDG motif — a four-colour hairline.
+     Reads as GDG instantly, costs nothing, and never touches text contrast.
+     One motif used consistently beats four colours used everywhere. */
+  .gdg-hairline {
+    background-image: linear-gradient(
+      90deg,
+      var(--color-gdg-blue) 0%,
+      var(--color-gdg-red) 33%,
+      var(--color-gdg-yellow) 66%,
+      var(--color-gdg-green) 100%
+    );
+  }
+
+  /* Caps the reading measure at 68 characters. */
+  .measure {
+    max-width: var(--container-measure);
+  }
+}

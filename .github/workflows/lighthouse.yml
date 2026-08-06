@@ -1,0 +1,38 @@
+name: Lighthouse
+
+on:
+  # Runs against the Vercel preview deployment once it is ready, so we measure
+  # the real thing rather than a local dev build.
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  lighthouse:
+    name: Performance budget
+    if: github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # ⚠️  Budgets are measured on a THROTTLED MID-TIER MOBILE profile, not on
+      # a developer laptop. The difference is roughly 4x, and our primary
+      # persona browses on a mid-range Android over campus Wi-Fi.
+      # See FOUNDING-ARCHITECTURE.md §13.1.
+      - name: Run Lighthouse CI
+        uses: treosh/lighthouse-ci-action@v12
+        with:
+          urls: |
+            ${{ github.event.deployment_status.target_url }}
+            ${{ github.event.deployment_status.target_url }}/events
+          budgetPath: ./.github/lighthouse-budget.json
+          uploadArtifacts: true
+          temporaryPublicStorage: true
+          runs: 3

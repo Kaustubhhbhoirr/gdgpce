@@ -1,0 +1,54 @@
+name: Design
+description: A visual, layout, or usability problem
+labels: ['design', 'needs-triage']
+
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: What kind of design issue?
+      options:
+        - Visual bug (spacing, alignment, overflow)
+        - Contrast or readability
+        - Confusing or unclear interface
+        - Inconsistent with the design system
+        - New component needed
+        - Dark mode problem
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Where?
+      placeholder: /events — the filter row on mobile
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Include the viewport width if you know it.
+
+  - type: checkboxes
+    id: tokens
+    attributes:
+      label: Design system
+      options:
+        - label: This needs a new design token (colour, spacing, radius, duration)
+          required: false
+        - label: This needs a new shared component
+          required: false
+
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Token changes are frozen after Milestone 2.** A change to `src/styles/tokens.css`
+        needs an ADR and two approvals — see FOUNDING-ARCHITECTURE.md §18.2. Explain why an
+        existing token will not work.

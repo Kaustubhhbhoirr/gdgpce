@@ -1,0 +1,69 @@
+name: Feature or improvement
+description: Suggest something new, or a change to how something works
+labels: ['enhancement', 'needs-triage']
+
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve?
+      description: Describe the problem, not the solution. "First-years cannot tell which events are beginner-friendly" is more useful than "add a filter".
+    validations:
+      required: true
+
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Who is this for?
+      description: See FOUNDING-ARCHITECTURE.md §1.
+      options:
+        - First-year student
+        - Existing member
+        - Event attendee arriving from a shared link
+        - Speaker
+        - Sponsor or recruiting partner
+        - Faculty or administration
+        - Google / GDG program representative
+        - Contributor to this repository
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you build?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part of the site?
+      options:
+        - Home
+        - Events
+        - Team
+        - About / FAQ / Contact
+        - Join
+        - Design system / shared components
+        - Build, CI, or tooling
+        - Documentation
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What else did you consider?
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: I have checked this is not already on the roadmap in FOUNDING-ARCHITECTURE.md §15
+          required: false
+        - label: I would like to build this myself
+          required: false

@@ -1,0 +1,83 @@
+name: Bug report
+description: Something on the site is broken or behaving unexpectedly
+labels: ['bug', 'needs-triage']
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting this. Even a half-filled report is better than none — fill in what you can.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      placeholder: The mobile menu does not close after tapping a link.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      value: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      placeholder: /events/some-event
+
+  - type: dropdown
+    id: device
+    attributes:
+      label: Where did you see this?
+      options:
+        - Mobile
+        - Tablet
+        - Laptop / desktop
+        - Not sure
+    validations:
+      required: true
+
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: Chrome on Android 13
+
+  - type: dropdown
+    id: theme
+    attributes:
+      label: Which theme?
+      options:
+        - Light
+        - Dark
+        - Both
+        - Not sure
+
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Paste or drag images here. A screenshot usually beats three paragraphs.
+
+  - type: checkboxes
+    id: accessibility
+    attributes:
+      label: Accessibility
+      options:
+        - label: This affects keyboard navigation, screen readers, or colour contrast
+          required: false
