@@ -17,7 +17,7 @@ jobs:
     timeout-minutes: 5
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       # A homepage advertising a four-month-old event is worse than no
       # homepage — it broadcasts that the club is dormant. This is the
