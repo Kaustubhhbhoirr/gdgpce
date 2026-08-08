@@ -29,6 +29,18 @@ So there are two palettes:
 
 **Use functional tokens.** Reach for a brand colour only for a decorative shape.
 
+> ### Check contrast against _both_ light surfaces
+>
+> Our pages alternate between `--surface` (`#FFFFFF`) and `--surface-subtle` (`#F1F3F7`). A token
+> that passes on white can still fail on the subtle surface — and the footer and every placeholder
+> sit on the subtle one.
+>
+> This is not hypothetical: `--fg-subtle` originally shipped as `#6B7280`, documented as "4.8:1 on
+> white ✓". On `#F1F3F7` it measured **4.35:1** — an AA failure across 45 elements. axe-core caught
+> it; the token comment did not, because it only recorded the white figure.
+>
+> **Every foreground token must state both numbers.** See `src/styles/tokens.css`.
+
 Target roughly **90% neutral, 10% colour** by area. Google's own products are overwhelmingly neutral
 surfaces with restrained accents — four primary colours everywhere is the tell of an amateur GDG site.
 

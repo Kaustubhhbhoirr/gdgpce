@@ -206,7 +206,7 @@
   --ink-950: #0b0f19;
   --ink-900: #131826;
   --ink-700: #333b4d;
-  --ink-500: #6b7280;
+  --ink-500: #5a6373;
   --ink-300: #d2d7e0;
   --ink-100: #f1f3f7;
   --ink-000: #ffffff;
@@ -217,17 +217,25 @@
   --border: #d2d7e0;
   --border-strong: #b6bdcb;
 
-  --fg: #0b0f19; /* 19.4:1 on white ✓ */
-  --fg-muted: #333b4d; /* 11.2:1 on white ✓ */
-  --fg-subtle: #6b7280; /*  4.8:1 on white ✓ */
+  /* ⚠️  CONTRAST IS VALIDATED AGAINST **BOTH** LIGHT SURFACES.
+     Checking only against white is how the original --fg-subtle (#6B7280)
+     shipped at 4.35:1 on --surface-subtle — a real AA failure across the
+     footer and every placeholder. axe-core caught it; the token comments did
+     not, because they only recorded the white figure.
+     Any new foreground token must state both numbers. */
+  --fg: #0b0f19; /* 19.4:1 on #fff · 17.4:1 on #f1f3f7 ✓ */
+  --fg-muted: #333b4d; /* 11.2:1 on #fff · 10.0:1 on #f1f3f7 ✓ */
+  --fg-subtle: #5a6373; /*  5.9:1 on #fff ·  5.3:1 on #f1f3f7 ✓ */
   --fg-inverse: #ffffff;
 
-  --accent: #1a57d6; /*  5.9:1 on white ✓ */
+  --accent: #1a57d6; /*  5.9:1 on #fff ·  5.3:1 on #f1f3f7 ✓ */
   --accent-hover: #1447b0;
   --accent-subtle: #e8f0fe;
   --accent-fg: #ffffff;
 
-  --success: #1e7e34;
+  /* Darkened brand hues. `success` is also used as text on --accent-subtle
+     (the "Free" badge), where #1E7E34 measured 4.48:1 — just under AA. */
+  --success: #1a6e2e; /*  6.3:1 on #fff ·  5.5:1 on #e8f0fe ✓ */
   --warning: #a16207;
   --danger: #c5221f;
   --info: #1a57d6;

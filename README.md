@@ -19,8 +19,31 @@ Workshops · Study jams · Hackathons — open to everyone, no experience requir
 
 ## Status
 
-**Milestone 2 complete** — production boilerplate and design foundation. The design tokens are
-frozen and page work can begin in parallel.
+**Milestones 1 and 2 are complete and verified.** The design tokens are frozen, and page work can
+now begin in parallel across pods.
+
+| Check                                              | Result                          |
+| -------------------------------------------------- | ------------------------------- |
+| `tsc --noEmit`                                     | ✅ clean                        |
+| ESLint (incl. layer boundaries)                    | ✅ clean                        |
+| Prettier                                           | ✅ clean                        |
+| Unit tests                                         | ✅ **34 passing**               |
+| Accessibility (axe-core, 18 routes × light + dark) | ✅ **56 passing, 0 violations** |
+| Production build                                   | ✅ **25 routes**                |
+| Homepage First Load JS                             | **106 kB** (budget 120 kB)      |
+
+Nothing is left open in M1 or M2. **M3 is the next milestone** — see the [roadmap](#roadmap).
+
+### Two things a human must do before M3
+
+Neither is code, and both are inert until someone with org access does them:
+
+1. **Create the GitHub teams** referenced by [`.github/CODEOWNERS`](.github/CODEOWNERS) —
+   `@gdgpce/maintainers`, `design-system`, `events-pod`, `core-pages`, `community-pod`,
+   `content-team`, `platform`, `architecture`. Until they exist, review routing does nothing.
+2. **Protect `main`** — require a PR, green CI, and one approval; block force pushes.
+
+See [Open questions](#open-questions) for the six decisions the committee still owes.
 
 ## Quick start
 
@@ -60,6 +83,12 @@ Open http://localhost:3000.
 | `npm run lint:fix` | Auto-fix lint issues                                            |
 | `npm run format`   | Auto-format                                                     |
 
+The accessibility sweep needs a browser once per machine:
+
+```bash
+npx playwright install chromium
+```
+
 ## Project structure
 
 ```
@@ -90,15 +119,35 @@ the server/client boundary is the one concept that trips everyone up.
 
 ## Roadmap
 
-| Milestone | Scope                                               | Status |
-| --------- | --------------------------------------------------- | ------ |
-| M1        | Project setup — CI, branch protection, Vercel       | ✅     |
-| M2        | Boilerplate & design foundation (**tokens freeze**) | ✅     |
-| M3        | Shared component library                            | ◻      |
-| M4        | Pages — fully parallel across pods                  | ◻      |
-| M5        | Motion & polish                                     | ◻      |
-| M6        | Backend — RSVP, auth                                | ◻      |
-| M7        | Deployment, monitoring, **committee handover**      | ◻      |
+| Milestone | Scope                                               | Status  |
+| --------- | --------------------------------------------------- | ------- |
+| M1        | Project setup — tooling, CI, templates, CODEOWNERS  | ✅ done |
+| M2        | Boilerplate & design foundation (**tokens frozen**) | ✅ done |
+| M3        | Shared component library                            | ⬜ next |
+| M4        | Pages — fully parallel across pods                  | ⬜      |
+| M5        | Motion & polish                                     | ⬜      |
+| M6        | Backend — RSVP, auth                                | ⬜      |
+| M7        | Deployment, monitoring, **committee handover**      | ⬜      |
+
+### What exists today
+
+- **25 routes**, every one from the sitemap, with placeholders naming the owning pod and milestone
+- **Design tokens**, frozen — full light and dark themes, all AA-verified
+- **Primitives**: Button, Card, Badge, Skeleton
+- **Layout**: Container, Section, Grid, Stack, header, footer, mobile nav, theme toggle, skip link
+- **Patterns**: PageHeader, SectionHeader, CtaBand, EmptyState, ErrorState, Placeholder
+- **Content layer**: Zod-validated at build time — a malformed event fails the build, not the site
+- **SEO**: per-route metadata, generated sitemap and robots, `Event` + `BreadcrumbList` JSON-LD,
+  generated Open Graph images including one per event
+
+### Deliberately deferred
+
+| Item                   | Why                                                                                   | Lands |
+| ---------------------- | ------------------------------------------------------------------------------------- | ----- |
+| Storybook              | Heavy install for four primitives; would slow every contributor's first `npm install` | M3    |
+| Motion library         | Polish before content is polish on top of nothing                                     | M5    |
+| `next/image` usage     | No real photography exists yet; a placeholder image would only hurt LCP               | M4    |
+| API routes, auth, RSVP | The site is static and free to host until it genuinely needs a server                 | M6    |
 
 ## Documentation
 
@@ -111,8 +160,9 @@ the server/client boundary is the one concept that trips everyone up.
 | [App Router primer](docs/onboarding/app-router-primer.md)           | Server vs client components                     |
 | [Git guide](docs/onboarding/git-guide.md)                           | Rebase, conflicts, undo                         |
 | [Design tokens](docs/design/tokens.md)                              | Colour, type, spacing reference                 |
+| [Deploy runbook](docs/runbooks/deploy.md)                           | Deploying and rolling back                      |
 | [Handover runbook](docs/runbooks/handover.md)                       | ⚠️ Read before the committee changes            |
-| [ADRs](docs/architecture/adr/)                                      | Why we chose what we chose                      |
+| [ADRs](docs/architecture/adr/README.md)                             | Why we chose what we chose                      |
 
 ## Open questions
 

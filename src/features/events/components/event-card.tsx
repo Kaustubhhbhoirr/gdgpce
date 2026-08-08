@@ -49,21 +49,25 @@ export function EventCard({ event, headingLevel: Heading = 'h3' }: EventCardProp
       <CardContent className="flex flex-1 flex-col gap-4">
         <p className="text-body-sm text-fg-muted">{event.summary}</p>
 
+        {/* A <dl> may contain ONLY <dt>, <dd>, or a <div> wrapping just those.
+            Icons previously sat as direct children between <dt> and <dd>,
+            which axe flags (definition-list / dlitem) and which breaks the
+            term–description association for screen readers. Icons now live
+            inside the <dd> they decorate. */}
         <dl className="text-body-sm text-fg-subtle mt-auto flex flex-col gap-2">
-          <div className="flex items-center gap-2">
-            <dt className="sr-only">Date and time</dt>
+          <dt className="sr-only">Date and time</dt>
+          <dd className="flex items-center gap-2">
             <CalendarDays className="size-4 shrink-0" aria-hidden="true" />
-            <dd>
-              <time dateTime={toDateTimeAttribute(event.startsAt)}>
-                {formatDateTime(event.startsAt, event.timezone)}
-              </time>
-            </dd>
-          </div>
-          <div className="flex items-center gap-2">
-            <dt className="sr-only">Venue</dt>
+            <time dateTime={toDateTimeAttribute(event.startsAt)}>
+              {formatDateTime(event.startsAt, event.timezone)}
+            </time>
+          </dd>
+
+          <dt className="sr-only">Venue</dt>
+          <dd className="flex items-center gap-2">
             <MapPin className="size-4 shrink-0" aria-hidden="true" />
-            <dd>{event.venue.name}</dd>
-          </div>
+            {event.venue.name}
+          </dd>
         </dl>
       </CardContent>
     </Card>

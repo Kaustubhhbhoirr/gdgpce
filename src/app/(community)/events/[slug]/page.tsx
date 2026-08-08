@@ -179,37 +179,42 @@ export default async function EventDetailPage({ params }: { params: Promise<{ sl
           {/* Details rail — everything a visitor needs to decide and act. */}
           <aside className="lg:w-80 lg:shrink-0">
             <h2 className="sr-only">Event details</h2>
+            {/* Each <div> inside a <dl> may wrap ONLY <dt>/<dd>. The icons
+                previously sat alongside them as extra children, which axe
+                flags (definition-list / dlitem) and which breaks the
+                term–description pairing for screen readers. Icons now sit
+                inside the <dt> they label. */}
             <dl className="border-border bg-surface-subtle flex flex-col gap-5 rounded-lg border p-6">
-              <div className="flex gap-3">
-                <CalendarDays className="text-fg-subtle size-5 shrink-0" aria-hidden="true" />
-                <div>
-                  <dt className="text-label text-fg-subtle tracking-wider uppercase">When</dt>
-                  <dd className="text-body-sm text-fg mt-1">
-                    <time dateTime={toDateTimeAttribute(event.startsAt)}>
-                      {formatDateRange(event.startsAt, event.endsAt, event.timezone)}
-                    </time>
-                  </dd>
-                </div>
+              <div>
+                <dt className="text-label text-fg-subtle flex items-center gap-2 tracking-wider uppercase">
+                  <CalendarDays className="size-5 shrink-0" aria-hidden="true" />
+                  When
+                </dt>
+                <dd className="text-body-sm text-fg mt-1">
+                  <time dateTime={toDateTimeAttribute(event.startsAt)}>
+                    {formatDateRange(event.startsAt, event.endsAt, event.timezone)}
+                  </time>
+                </dd>
               </div>
 
-              <div className="flex gap-3">
-                <MapPin className="text-fg-subtle size-5 shrink-0" aria-hidden="true" />
-                <div>
-                  <dt className="text-label text-fg-subtle tracking-wider uppercase">Where</dt>
-                  <dd className="text-body-sm text-fg mt-1">{event.venue.name}</dd>
-                  {event.venue.address ? (
-                    <dd className="text-body-sm text-fg-subtle">{event.venue.address}</dd>
-                  ) : null}
-                </div>
+              <div>
+                <dt className="text-label text-fg-subtle flex items-center gap-2 tracking-wider uppercase">
+                  <MapPin className="size-5 shrink-0" aria-hidden="true" />
+                  Where
+                </dt>
+                <dd className="text-body-sm text-fg mt-1">{event.venue.name}</dd>
+                {event.venue.address ? (
+                  <dd className="text-body-sm text-fg-subtle">{event.venue.address}</dd>
+                ) : null}
               </div>
 
               {event.capacity ? (
-                <div className="flex gap-3">
-                  <Users className="text-fg-subtle size-5 shrink-0" aria-hidden="true" />
-                  <div>
-                    <dt className="text-label text-fg-subtle tracking-wider uppercase">Capacity</dt>
-                    <dd className="text-body-sm text-fg mt-1">{event.capacity} seats</dd>
-                  </div>
+                <div>
+                  <dt className="text-label text-fg-subtle flex items-center gap-2 tracking-wider uppercase">
+                    <Users className="size-5 shrink-0" aria-hidden="true" />
+                    Capacity
+                  </dt>
+                  <dd className="text-body-sm text-fg mt-1">{event.capacity} seats</dd>
                 </div>
               ) : null}
             </dl>
